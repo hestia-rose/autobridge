@@ -1,0 +1,12 @@
+{
+  "name": "meeting-silent",
+  "description": "Kalau tersambung WiFi kantor, HP langsung senyap",
+  "trigger": {
+    "type": "wifi_connected",
+    "params": { "ssid": "Office-WiFi" }
+  },
+  "actions": [
+    { "type": "set_volume", "params": { "level": 0 } }
+  ],
+  "meta": { "tested": true }
+}

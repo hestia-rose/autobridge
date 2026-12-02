@@ -27,29 +27,31 @@ Status: **v0.1 — eksperimental**
 - [x] Glosarium istilah lokal (`autobridge/glossary.py`): GoPay, OVO, DANA, Shopee, Tokopedia, Gojek, pulsa, paket data, OTP, m-banking, kurir, absen
 - [x] Unit test (21 tes): IR, parser offline, 4 compiler, CLI
 
-## Fase 2 — Perluasan compiler
+## Fase 2 — Perluasan compiler ✅ (selesai, v0.3)
 
-- [ ] Compiler Tasker (Android) — `.tasker` / XML export
-- [ ] Compiler Power Automate Desktop (Windows)
-- [ ] Compiler Apple Shortcuts (macOS/iOS) — `.shortcut` file
-- [ ] Compiler Node-RED (flows JSON)
-- [ ] Compiler systemd timer + bash (Linux server)
+- [x] Compiler Tasker (Android) — XML export (eksperimental)
+- [x] Compiler Apple Shortcuts (macOS/iOS) — plist (eksperimental)
+- [x] Compiler Node-RED (flows JSON, format `wires` resmi — bisa diimpor langsung)
+- [x] Compiler systemd timer + bash installer (Linux server, siap `sudo bash`)
+- [ ] Compiler Power Automate Desktop (Windows) — ditunda: format ekspor tertutup, tidak bisa dihasilkan andal dari luar
 - [ ] Action/trigger tambahan: bluetooth, location, battery, media control, clipboard, call handling
 
-## Fase 3 — Reverse compiler (impor)
+## Fase 3 — Reverse compiler (impor) ✅ (selesai, v0.3)
 
-- [ ] Impor XML MacroDroid yang sudah ada → IR
-- [ ] Impor task Tasker → IR
-- [ ] Impor workflow n8n → IR
-- [ ] Round-trip test: IR → target → IR harus identik semantik
+- [x] Impor XML MacroDroid yang sudah ada → IR (`autobridge/reverse.py`)
+- [x] Impor workflow n8n → IR
+- [x] Impor flow Node-RED → IR
+- [x] CLI: `python -m autobridge.reverse file --target all -o out/`
+- [x] Round-trip test: IR → MacroDroid/n8n/Node-RED → IR identik semantik
+- [ ] Impor task Tasker → IR (menunggu uji skema ekspor Tasker asli)
 
-## Fase 4 — Ekosistem
+## Fase 4 — Ekosistem (sebagian, v0.3)
 
-- [ ] Katalog automation siap pakai (`gallery/`) — koleksi IR teruji yang bisa diunduh
+- [x] Katalog automation siap pakai (`gallery/`) — gojek-driver-notif, meeting-silent, server-healthcheck
+- [x] CI: GitHub Actions — unittest (Python 3.10/3.11/3.12) + compile semua gallery & examples di setiap push
 - [ ] CLI: `autobridge search <kata kunci>` untuk cari automation dari katalog
 - [ ] Validasi lintas target: peringatan kalau suatu IR tidak realistis di target tertentu
 - [ ] Dokumentasi multi-bahasa (ID + EN)
-- [ ] CI: GitHub Actions test semua compiler di setiap push
 - [ ] Release PyPI: `pip install autobridge`
 
 ## Fase 5 — Lanjutan (ide)

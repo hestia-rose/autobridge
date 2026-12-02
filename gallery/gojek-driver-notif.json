@@ -1,0 +1,12 @@
+{
+  "name": "gojek-driver-notif",
+  "description": "Notifikasi aplikasi Gojek diteruskan ke Telegram",
+  "trigger": {
+    "type": "notification",
+    "params": { "app_package": "com.gojek.app" }
+  },
+  "actions": [
+    { "type": "send_telegram", "params": { "chat_id": "$TELEGRAM_CHAT_ID", "text": "Gojek: {event_summary}" } }
+  ],
+  "meta": { "tested": true }
+}

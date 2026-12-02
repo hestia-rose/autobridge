@@ -9,8 +9,12 @@ AutoBridge adalah *universal automation bridge*: kamu mendeskripsikan otomasi da
 | Android | MacroDroid / Tasker |
 | Windows | AutoHotkey v2 |
 | macOS | Hammerspoon (Lua) |
-| Lintas platform | n8n workflow JSON |
-| AI Agent | MCP server (`compile_automation` tool) |
+| macOS/iOS | Apple Shortcuts (plist) |
+| Linux server | systemd timer + bash installer |
+| Lintas platform | n8n + Node-RED workflow JSON |
+| AI Agent | MCP server (`create_from_prompt`, `compile_automation`) |
+
+Dan sebaliknya: automation lama (MacroDroid XML, n8n, Node-RED) bisa **diimpor balik jadi IR** lewat reverse compiler.
 
 ## Kenapa?
 
@@ -30,7 +34,7 @@ Orang membuat jembatan (bridge) AI ke platform tertentu secara terpisah-pisah. A
 
 ## Status
 
-**v0.2 — prompt → IR sudah jalan.** Prompt bahasa manusia (Indonesia/Inggris) langsung jadi automation: lewat LLM OpenAI-compatible, atau parser offline tanpa jaringan. Compiler menghasilkan kerangka yang berfungsi untuk kasus umum. Format ekspor MacroDroid disederhanakan — uji dulu sebelum dipakai produksi.
+**v0.3 — 8 compiler + reverse compiler.** Prompt bahasa manusia (Indonesia/Inggris) langsung jadi automation: lewat LLM OpenAI-compatible, atau parser offline tanpa jaringan. Automation lama bisa diimpor balik ke IR (round-trip teruji). Format ekspor MacroDroid/Tasker/Shortcuts disederhanakan — uji dulu sebelum dipakai produksi.
 
 ## Mulai Cepat
 
@@ -65,6 +69,17 @@ out/sms-bank-otp.n8n.json
 ```bash
 python -m autobridge.cli examples/sms-bank-otp.json --target all -o out/
 ```
+
+### Cara 3: impor automation lama → IR → kompilasi ulang
+
+```bash
+python -m autobridge.reverse macro-lama.xml --target all -o out/
+```
+
+### Katalog siap pakai
+
+Lihat `gallery/` — automation teruji yang tinggal dipakai:
+`gojek-driver-notif`, `meeting-silent`, `server-healthcheck`.
 
 ### Jalankan tes
 
@@ -112,9 +127,9 @@ Ringkasan:
 
 - ✅ **Fase 0 — Fondasi**: skema IR, 4 compiler, CLI, MCP server, contoh
 - 🔜 **Fase 1 — Prompt → IR** ✅ SELESAI: prompt bahasa manusia langsung jadi automation (LLM + parser offline + glosarium lokal + 21 unit test)
-- 📋 **Fase 2 — Perluasan compiler**: Tasker, Power Automate, Shortcuts, Node-RED, systemd
-- 📋 **Fase 3 — Reverse compiler**: impor automation lama → IR
-- 📋 **Fase 4 — Ekosistem**: katalog, CI, PyPI
+- 📋 **Fase 2 — Perluasan compiler** ✅ SELESAI (v0.3): Tasker, Shortcuts, Node-RED, systemd — total 8 target
+- 📋 **Fase 3 — Reverse compiler** ✅ SELESAI (v0.3): impor MacroDroid/n8n/Node-RED → IR, round-trip teruji
+- 📋 **Fase 4 — Ekosistem** (sebagian ✅): gallery + CI jalan; search & PyPI menyusul
 - 💡 **Fase 5 — Lanjutan**: protokol jadul, sinkronisasi multi-perangkat, mode offline
 
 ## Lisensi

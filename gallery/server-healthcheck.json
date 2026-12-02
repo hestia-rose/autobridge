@@ -1,0 +1,13 @@
+{
+  "name": "server-healthcheck",
+  "description": "Tiap 15 menit cek endpoint health server, catat hasilnya",
+  "trigger": {
+    "type": "time",
+    "params": { "every_minutes": 15 }
+  },
+  "actions": [
+    { "type": "http_request", "params": { "url": "https://example.com/health", "method": "GET" } },
+    { "type": "save_file", "params": { "path": "healthcheck.log", "content_template": "{now} {http_body}" } }
+  ],
+  "meta": { "tested": true }
+}

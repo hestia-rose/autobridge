@@ -173,7 +173,7 @@ class TestCLI(unittest.TestCase):
                 }, f)
             rc = main([ir_file, "--target", "all", "-o", d])
             self.assertEqual(rc, 0)
-            self.assertEqual(len(os.listdir(d)), 5)  # ir.json + 4 output
+            self.assertEqual(len(os.listdir(d)), 1 + len(targets.TARGETS))  # ir.json + semua output
 
 
 if __name__ == "__main__":
