@@ -14,15 +14,18 @@ Status: **v0.1 — eksperimental**
 - [x] Kerangka MCP server (`mcp/server.py`)
 - [x] Contoh IR siap kompilasi (`examples/`)
 
-## Fase 1 — Prompt → IR (inti AI) 🔜 (prioritas berikutnya)
+## Fase 1 — Prompt → IR (inti AI) ✅ (selesai, v0.2)
 
-- [ ] Modul `autobridge/llm.py`: prompt bahasa manusia → IR
-  - [ ] Parser berbasis LLM (OpenAI-compatible, bisa pakai provider mana pun)
-  - [ ] Validasi otomatis + retry kalau IR hasil LLM tidak valid
-  - [ ] Few-shot examples Indonesia → IR
-- [ ] CLI: `autobridge "kalau ada SMS bank, kirim OTP ke Telegram"` langsung jadi file automation
-- [ ] MCP tool `create_from_prompt(prompt, target)` — agent cukup ngomong, AutoBridge yang mikir formatnya
-- [ ] Glosarium istilah lokal (GoPay, OVO, DANA, pulsa, paket data) biar prompt orang Indonesia langsung dipahami
+- [x] Modul `autobridge/llm.py`: prompt bahasa manusia → IR
+  - [x] Parser berbasis LLM (OpenAI-compatible, bisa pakai provider mana pun — OpenAI, Groq, OpenRouter, Ollama)
+  - [x] Validasi otomatis + retry kalau IR hasil LLM tidak valid (maks 3 percobaan, error dikirim balik ke LLM)
+  - [x] Few-shot examples Indonesia → IR (disuntikkan ke system prompt)
+  - [x] Ekstraksi JSON toleran (markdown fence, teks di sekitar JSON)
+- [x] Parser offline deterministik (`autobridge/offline_parser.py`) — tanpa API key, tanpa internet, cocok pola umum
+- [x] CLI: `autobridge "kalau ada SMS bank, kirim OTP ke Telegram"` langsung jadi file automation
+- [x] MCP tool `create_from_prompt(prompt, target)` — agent cukup ngomong, AutoBridge yang mikir formatnya
+- [x] Glosarium istilah lokal (`autobridge/glossary.py`): GoPay, OVO, DANA, Shopee, Tokopedia, Gojek, pulsa, paket data, OTP, m-banking, kurir, absen
+- [x] Unit test (21 tes): IR, parser offline, 4 compiler, CLI
 
 ## Fase 2 — Perluasan compiler
 

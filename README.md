@@ -30,7 +30,7 @@ Orang membuat jembatan (bridge) AI ke platform tertentu secara terpisah-pisah. A
 
 ## Status
 
-**v0.1 — eksperimental.** Compiler menghasilkan kerangka yang berfungsi untuk kasus umum (pemicu SMS/notifikasi/waktu/jadwal, aksi notifikasi/HTTP/file/perintah). Format ekspor MacroDroid disederhanakan — uji dulu sebelum dipakai produksi.
+**v0.2 — prompt → IR sudah jalan.** Prompt bahasa manusia (Indonesia/Inggris) langsung jadi automation: lewat LLM OpenAI-compatible, atau parser offline tanpa jaringan. Compiler menghasilkan kerangka yang berfungsi untuk kasus umum. Format ekspor MacroDroid disederhanakan — uji dulu sebelum dipakai produksi.
 
 ## Mulai Cepat
 
@@ -38,10 +38,17 @@ Orang membuat jembatan (bridge) AI ke platform tertentu secara terpisah-pisah. A
 pip install -e .
 ```
 
-Kompilasi contoh IR ke semua target:
+### Cara 1: langsung dari prompt bahasa manusia
 
 ```bash
-python -m autobridge.cli examples/sms-bank-otp.json --target all -o out/
+# parser offline (tanpa API key, tanpa internet)
+python -m autobridge.cli "kalau ada SMS dari BCA, simpan ke otp.txt terus kabarin aku di Telegram"
+
+# lewat LLM (set env dulu)
+export AUTOBRIDGE_API_BASE="https://api.openai.com/v1"
+export AUTOBRIDGE_API_KEY="sk-..."
+export AUTOBRIDGE_MODEL="gpt-4o-mini"
+python -m autobridge.cli "tiap hari jam 7 pagi cek cuaca Jakarta, kirim ke Telegram"
 ```
 
 Hasil:
@@ -51,6 +58,18 @@ out/sms-bank-otp.macrodroid.xml
 out/sms-bank-otp.ahk
 out/sms-bank-otp.lua
 out/sms-bank-otp.n8n.json
+```
+
+### Cara 2: dari file IR
+
+```bash
+python -m autobridge.cli examples/sms-bank-otp.json --target all -o out/
+```
+
+### Jalankan tes
+
+```bash
+python -m unittest discover -s tests
 ```
 
 ## Format IR
@@ -80,7 +99,10 @@ Sambungkan AutoBridge ke agen AI mana pun (Claude Desktop, dll):
 python mcp/server.py
 ```
 
-Mengekspos tool `compile_automation(prompt, target)` — agen menulis prompt, AutoBridge mengompilasinya.
+Mengekspos 3 tool:
+- `create_from_prompt(prompt, target)` — agent cukup ngomong bahasa manusia
+- `compile_automation(ir_json, target)` — kompilasi IR eksplisit
+- `list_capabilities()` — daftar trigger/action/target yang didukung
 
 ## Peta Jalan
 
@@ -89,7 +111,7 @@ Peta jalan lengkap per fase: [docs/roadmap.md](docs/roadmap.md)
 Ringkasan:
 
 - ✅ **Fase 0 — Fondasi**: skema IR, 4 compiler, CLI, MCP server, contoh
-- 🔜 **Fase 1 — Prompt → IR**: prompt bahasa manusia langsung jadi automation (inti AI-nya)
+- 🔜 **Fase 1 — Prompt → IR** ✅ SELESAI: prompt bahasa manusia langsung jadi automation (LLM + parser offline + glosarium lokal + 21 unit test)
 - 📋 **Fase 2 — Perluasan compiler**: Tasker, Power Automate, Shortcuts, Node-RED, systemd
 - 📋 **Fase 3 — Reverse compiler**: impor automation lama → IR
 - 📋 **Fase 4 — Ekosistem**: katalog, CI, PyPI

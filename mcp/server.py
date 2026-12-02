@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from autobridge.ir import AutomationIR, IRError  # noqa: E402
 from autobridge import targets  # noqa: E402
+from autobridge.llm import LLMError, prompt_to_ir  # noqa: E402
 
 try:
     from mcp.server.fastmcp import FastMCP
@@ -46,6 +47,30 @@ def compile_automation(ir_json: str, target: str = "all") -> str:
 
     chosen = list(targets.TARGETS) if target == "all" else [target]
     parts = []
+    for t in chosen:
+        code = targets.compile_to(ir, t)
+        parts.append(f"===== {t} ({ir.name}.{targets.EXTENSIONS[t]}) =====\n{code}")
+    return "\n\n".join(parts)
+
+
+@mcp.tool()
+def create_from_prompt(prompt: str, target: str = "all") -> str:
+    """Ubah prompt bahasa manusia menjadi automation siap pakai.
+
+    Args:
+        prompt: deskripsi otomasi bahasa Indonesia/Inggris, mis.
+                "kalau ada SMS dari BCA kirim OTP ke Telegram"
+        target: macrodroid | autohotkey | hammerspoon | n8n | all
+    Returns:
+        IR yang dihasilkan + hasil kompilasi per target.
+    """
+    try:
+        ir = prompt_to_ir(prompt)
+    except (LLMError, IRError) as e:
+        return f"gagal parsing prompt: {e}"
+
+    chosen = list(targets.TARGETS) if target == "all" else [target]
+    parts = [f"IR: {json.dumps(ir.to_dict(), indent=2, ensure_ascii=False)}"]
     for t in chosen:
         code = targets.compile_to(ir, t)
         parts.append(f"===== {t} ({ir.name}.{targets.EXTENSIONS[t]}) =====\n{code}")
