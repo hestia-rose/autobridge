@@ -1,0 +1,12 @@
+{
+  "name": "morning-briefing",
+  "description": "Tiap pagi jam 7, ambil cuaca dan kirim ringkasan ke Telegram",
+  "trigger": {
+    "type": "time",
+    "params": { "cron": "0 7 * * *" }
+  },
+  "actions": [
+    { "type": "http_request", "params": { "url": "https://wttr.in/Jakarta?format=3", "method": "GET" } },
+    { "type": "send_telegram", "params": { "chat_id": "$TELEGRAM_CHAT_ID", "text": "Cuaca pagi ini: {http_body}" } }
+  ]
+}

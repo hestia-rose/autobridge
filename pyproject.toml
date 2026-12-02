@@ -1,0 +1,19 @@
+[project]
+name = "autobridge"
+version = "0.1.0"
+description = "AI-powered universal automation bridge: satu prompt -> automation untuk Android, Windows, macOS, Linux, n8n."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "hestia-rose" }]
+keywords = ["automation", "ai", "macrodroid", "autohotkey", "hammerspoon", "n8n", "mcp"]
+
+[project.scripts]
+autobridge = "autobridge.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["autobridge*"]

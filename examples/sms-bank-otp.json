@@ -1,0 +1,12 @@
+{
+  "name": "sms-bank-otp",
+  "description": "Ambil OTP dari SMS bank, simpan ke file, kabari Telegram",
+  "trigger": {
+    "type": "sms_received",
+    "params": { "sender_contains": "BCA" }
+  },
+  "actions": [
+    { "type": "save_file", "params": { "path": "otp.txt", "content_template": "{sms_body}" } },
+    { "type": "send_telegram", "params": { "chat_id": "$TELEGRAM_CHAT_ID", "text": "OTP masuk: {sms_body}" } }
+  ]
+}
