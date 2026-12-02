@@ -84,14 +84,16 @@ Mengekspos tool `compile_automation(prompt, target)` — agen menulis prompt, Au
 
 ## Peta Jalan
 
-- [x] Skema IR + validasi
-- [x] Compiler: AutoHotkey, Hammerspoon, n8n, MacroDroid (eksperimental)
-- [x] CLI
-- [x] Kerangka MCP server
-- [ ] LLM prompt → parser IR otomatis
-- [ ] Compiler Tasker
-- [ ] Power Automate / Shortcuts
-- [ ] Sinkronisasi dua arah (impor kembali automation yang ada → IR)
+Peta jalan lengkap per fase: [docs/roadmap.md](docs/roadmap.md)
+
+Ringkasan:
+
+- ✅ **Fase 0 — Fondasi**: skema IR, 4 compiler, CLI, MCP server, contoh
+- 🔜 **Fase 1 — Prompt → IR**: prompt bahasa manusia langsung jadi automation (inti AI-nya)
+- 📋 **Fase 2 — Perluasan compiler**: Tasker, Power Automate, Shortcuts, Node-RED, systemd
+- 📋 **Fase 3 — Reverse compiler**: impor automation lama → IR
+- 📋 **Fase 4 — Ekosistem**: katalog, CI, PyPI
+- 💡 **Fase 5 — Lanjutan**: protokol jadul, sinkronisasi multi-perangkat, mode offline
 
 ## Lisensi
 
